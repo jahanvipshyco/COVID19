@@ -1,0 +1,14 @@
+rule_id,issue,rule_applied,rows_affected,units_affected,notes
+DQ03,"Duplicate (province,country) keys in raw files",Checked both files; keep first if found,0,,0 means none found
+DQ04,Missing cumulative values in raw files,Forward-fill within series if found,0,,0 means none found
+DQ05,Missing calendar days between first and last date,Re-index to a full calendar; forward-fill if found,0,,"2020-01-22 to 2023-03-09, 1143 days"
+DQ03b,Negative CUMULATIVE values in raw files,Checked,0,,0 means none found
+DQ01,"Non-country entities (cruise ships, Olympic teams) mixed with countries","Excluded from the star schema: Diamond Princess, MS Zaandam, Summer Olympics 2020, Winter Olympics 2022",4572,2121,rows = entity-days removed; units = their final confirmed cases (kept out of country totals)
+DQ02,Some countries are reported as many province/state rows,Summed to one row per country per day,91,,"8 countries had province rows (China, Canada, Australia, UK, France...)"
+DQ06,Negative daily confirmed (cumulative total went DOWN = data correction),cumulative = reverse running minimum per country; daily = difference of the cleaned cumulative,171,851329,689 country-days had their cumulative value adjusted; 84 countries affected; units = total size of the downward revisions
+DQ07,Negative daily deaths (cumulative total went DOWN = data correction),cumulative = reverse running minimum per country; daily = difference of the cleaned cumulative,199,7679,947 country-days had their cumulative value adjusted; 80 countries affected; units = total size of the downward revisions
+DQ09,Zero-case day inside an active period (probable non-reporting day),Flagged is_zero_report_gap=1 when new cases = 0 and trailing 28-day mean >= 50; values NOT changed,18662,,182 countries; use the 7-day average for trends
+DQ10,Catch-up spike after a non-reporting day (reporting delay),Flagged is_catchup_spike=1 when cases >= 3x trailing mean within 3 days after a gap; values NOT changed,2939,,reporting delays make single days unreliable; weekly and 7-day views are the reference
+DQ11,Cumulative deaths greater than cumulative confirmed cases (logically impossible),Flagged is_deaths_gt_cases=1; values kept as reported but CFR is set to NULL for these rows,302,,"countries: Korea, North (300 days), Sudan (1 days), United Kingdom (1 days)"
+DQ08,Countries with no population in the lookup table,Kept in the model; per-capita measures stay NULL for them,1,,Antarctica
+INFO1,"First and last week are partial (data starts on a Wednesday, ends on a Thursday)",dim_date.is_complete_week = 0 for them; weekly KPIs use complete weeks only,2,,

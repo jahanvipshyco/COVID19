@@ -1,0 +1,14 @@
+rank_no,country_name,correction_days,cases_revised_down,zero_report_days,catchup_spikes
+1,France,12,453138,121,17
+2,Peru,10,73564,173,30
+3,Czechia,5,13880,18,3
+3,Ecuador,5,11473,338,46
+3,Mauritius,5,142,355,50
+3,Mexico,5,1148,201,47
+3,Philippines,5,675,9,0
+3,Spain,5,86471,489,111
+9,Austria,4,12957,45,8
+9,Brazil,4,26015,112,18
+9,India,4,3163,26,2
+9,Ireland,4,8438,300,41
+9,New Zealand,4,5,92,26

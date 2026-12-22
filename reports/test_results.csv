@@ -1,0 +1,19 @@
+test_id,test,result,detail
+T01,"no duplicate (date, country) keys",PASS,
+T02,no missing values in required fact fields,PASS,
+T03,calendar has no missing days,PASS,1143 days
+T04,every country has one row per day,PASS,
+T05,cumulative counts never decrease,PASS,
+T06,daily counts are never negative after cleaning,PASS,
+T07,final cumulative cases and deaths equal the source for ALL countries,PASS,197 countries
+T08,sum of daily new cases = final cumulative (per country),PASS,
+T09,hand-check: India and US totals match published JHU values,PASS,"{'India': (44690738, 530779), 'US': (103802702, 1123836)}"
+T10,SQL global total = Python global total (= source minus excluded non-country rows),PASS,"676,568,028"
+T11,7-day average: Python = SQL window function (all country-days),PASS,max diff 0.00004
+T12,weekly view total = daily total over complete weeks,PASS,"676,015,504"
+T13,complete weeks have exactly 7 days,PASS,
+T14,negative-correction count in log = independent count from raw,PASS,171 days
+T15,referential integrity (fact -> dims),PASS,
+T16,population positive where present,PASS,
+T17,deaths > cases rows are all flagged (DQ11),PASS,302 rows
+T18,CFR between 0 and 100 in summary view,PASS,

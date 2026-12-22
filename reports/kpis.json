@@ -1,0 +1,16 @@
+{
+  "as_of_date": "2023-03-09",
+  "countries": 197,
+  "total_confirmed": 676568028,
+  "total_deaths": 6881787,
+  "global_cfr_pct": 1.02,
+  "global_peak_7day_avg_cases": 3436886,
+  "global_peak_date": "2022-01-24",
+  "highest_cases_per_million": {
+    "San Marino": 695857,
+    "Austria": 661878,
+    "Slovenia": 640572
+  },
+  "pct_country_days_zero_report_gap": 8.29,
+  "correction_days_confirmed": 171
+}
